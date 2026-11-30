@@ -27,7 +27,11 @@ pipeline {
 
     post {
         failure {
-            echo 'Backend build failed!'
+            emailext(
+                subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: "The backend build failed. Check Jenkins console output.",
+                to: "messaoud.yassine@esprit.tn"
+            )
         }
     }
 }
